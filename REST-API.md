@@ -34,11 +34,15 @@ and add a data point:
 ```
 curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-05T00:00:00","value":23.2,"quality":"GOOD"}' -X POST "https://localhost:8443/rest/fendodb?db=fendodb0&target=value&id=test0&user=rest&pw=rest"
 ```
+Here the timestamp can be specified either in milliseconds since epoch, or in the format yyyy-MM-dd('T'HH(:mm(:ss))), where the brackets denote optional parts. Hence, for instance '2018-04-05', '2018-04-05T12', '2018-04-05T12:23:00' and '1522886400000' are all admissible.
+
 Read timeseries data:
 ```
 curl -k -i -H "Accept: application/json" -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&id=test0&target=data&user=rest&pw=rest"
 ```
-Note that you can set multiple data points at once:
+Optionally, you may specify a start and end timestamp for the data to be read, using the *start* and *end* parameters respectively. 
+
+Note that you can also set multiple data points at once:
 ```
 curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-06T01:00:00","value":1,"quality":"GOOD"}\n{"time":"2018-04-06T02:00:00","value":2,"quality":"GOOD"}' -X POST "https://localhost:8443/rest/fendodb?db=fendodb0&target=values&id=test0&user=rest&pw=rest"
 ```
