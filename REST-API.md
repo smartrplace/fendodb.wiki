@@ -34,7 +34,7 @@ and add a data point:
 ```
 curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-05T00:00:00","value":23.2,"quality":"GOOD"}' -X POST "https://localhost:8443/rest/fendodb?db=fendodb0&target=value&id=test0&user=rest&pw=rest"
 ```
-Here the timestamp can be specified either in milliseconds since epoch, or in the format yyyy-MM-dd('T'HH(:mm(:ss))), where the brackets denote optional parts. Hence, for instance '2018-04-05', '2018-04-05T12', '2018-04-05T12:23:00' and '1522886400000' are all admissible.
+Here the timestamp can be specified either in milliseconds since epoch, or in the format yyyy-MM-dd('T'HH(:mm(:ss))), where the brackets denote optional parts. Hence, for instance '2018-04-05', '2018-04-05T12', '2018-04-05T12:23:00' and '1522886400000' are all admissible. For the time being, the time zone cannot be specified; all date-times are interpreted in UTC time.
 
 Read timeseries data:
 ```
