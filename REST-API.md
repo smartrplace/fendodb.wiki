@@ -61,8 +61,28 @@ Below is a list of supported REST operations. All requests must be sent to the r
 | get size | * target=size<br> * db=\<database id\><br> * id=\<timeseries id\><br> | * start=\<timestamp\><br> * end=\<timestamp\> |
 | get all tags (property keys) | * target=tags<br> * db=\<database id\> | * id=\<timeseries id\> (if not present, tags from all timeseries are returned) | 
 | search for timeseries | *target=find<br> * db=\<database id\> | * id=\<list of timeseries ids\><br>* properties=\<properties as key=value pairs\><br>* tags=\<list of tags\><br>*idexcluded=\<list of timeseries ids\> |
-| get statistics on timeseries | * target=stats<br> * db=\<database id\><br> * provider=\<list of statistics providers\><br>Example providers: *avg*, *cnt*, *max*, *min*, *maxT*, *minT* | * id=\<list of timeseries ids\><br> * properties=\<properties as key=value pairs\><br> * tags=\<list of tags\><br> * idexcluded=\<list of timeseries ids\> |  
+| get statistics on timeseries | * target=stats<br> * db=\<database id\><br> * provider=\<list of statistics providers\><br>Example providers: *avg*, *cnt*, *max*, *min*, *maxT*, *minT* | * id=\<list of timeseries ids\><br> * properties=\<properties as key=value pairs\><br> * tags=\<list of tags\><br> * idexcluded=\<list of timeseries ids\><br> * start=\<timestamp\><br> * end=\<timestamp\> |  
 
 ### PUT
+
+| Action | Required parameters | Optional parameters |
+|--------|---------------------|---------------------|
+| create a database instance | * target=database<br> * db=\<database id\> | |
+| create a timeseries, or update its update mode | * target=timeseries<br> * db=\<database id\><br> * id=\<timeseries id\><br> * updatemode=on_value_update\|on_value_changed\|fixed_interval<br> * interval=\<interval in ms\>; only if updatemode is fixed_interval | |
+| add properties | * target=properties<br> * db=\<database id\><br> * id=\<timeseries id\><br> * properties=\<list of key=value pairs\> | |
+
 ### POST
+
+| Action | Required parameters | Body |
+|--------|---------------------|---------------------|
+| add a data point | * target=value<br> * db=\<database id\><br> * id=\<timeseries id\> | A serialized data point (see below) |
+| add multiple data points | * target=values<br> * db=\<database id\><br> * id=\<timeseries id\> | A stream of serialized data points (see below) |
+
 ### DELETE
+
+| Action | Required parameters | Optional parameters |
+|--------|---------------------|---------------------|
+| Delete data before or after a given timestamp (note that this applies to all timeseries in the database; FendoDB does not support deleting individual data points) | * target=data<br>At least one of <br> * start=\<timestamp\> (delete data younger than start)<br> * end=\<timestamp\> (delete data older than end) | |
+| delete a timeseries | * target=timeseries<br> * db=\<database id\><br> * id=\<timeseries id\> | |
+| delete a property (key=value pair) | * target=properties<br> * db=\<database id\><br> * id=\<timeseries id\><br> * properties=\<list of key=value pairs\> | |
+| delete a tag (all properties with a given key) | * target=tag<br> * db=\<database id\><br> * id=\<timeseries id\><br> * tags=\<list of property keys\> | |
