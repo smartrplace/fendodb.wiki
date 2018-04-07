@@ -82,7 +82,7 @@ Example:
 try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("test"))) {
     final RecordedDataConfiguration cfg = new RecordedDataConfiguration();
     cfg.setStorageType(StorageType.ON_VALUE_UPDATE);
-    final FendoTimeSeries ts = slots.createRecordedDataStorage(id, cfg);
+    final FendoTimeSeries ts = slots.createRecordedDataStorage("timeseries0", cfg);
     ts.setProperty("applicationDomain", "heating");
     ts.addProperty("applicationDomain", "electricity");
     ts.addProperty("data", "measurement");
