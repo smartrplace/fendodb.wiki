@@ -14,3 +14,5 @@ org.smartrplace.logging.fendodb-ogema-tagging (automatically add tags/semantic i
 org.smartrplace.logging.fendodb-viz (fendoDB visualization; requires OGEMA widgets)
 org.smartrplace.logging.fendodb-ogema-admin (fragment; makes FendoDbPermission class available to OGEMA security shell commands)
 ```
+
+See the [example rundir](https://github.com/smartrplace/osgi-run-configs/raw/master/rundir-ogema-felix/rundir-ogema-felix.zip) for a working configuration.
