@@ -1,5 +1,9 @@
 ## Content
 
+* [Introduction](#introduction)
+* [Adding properties](#adding-properties)
+* [Search for timeseries](#search-for-timeseries)
+
 ## Introduction
 FendoDB allows timeseries to be tagged, i.e. to assign labels to them. These labels are key=value pairs, where multiple values may be assigned to a single key. Both keys and values can be chosen freely, but it is recommended to agree on conventions for specific application domains (TODO link). As an example, consider the tags for the timeseries below (Gogo shell output):
 
