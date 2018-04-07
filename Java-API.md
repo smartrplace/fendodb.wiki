@@ -1,6 +1,9 @@
-# FendoDB Java API
+## Content
+* [Create a database](#create-a-database)
+* [Add data points](#add-data-points)
+* [Read data](#read-data)
+* [Edit properties/tags](#edit-propertiestags)
 
-----
 ## Create a database
 The starting point for an application using the database is the `FendoDbFactory` interface. In an OSGi-environment retrieve an instance as a service, e.g. using the @Reference declarative service annotation:
 ```java
@@ -16,7 +19,7 @@ The `getInstance` method either returns an existing database, or creates a new o
 final FendoDbConfiguration config = FendoDbConfigurationBuilder.getInstance()
     .setReadOnlyMode(true)
     .build();
-try (final CloseableDataRecorder db = factory.getInstance("test", config)) {
+try (final CloseableDataRecorder db = factory.getInstance(Paths.get("test"), config)) {
     final List<FendoTimeSeries> timeSeries = db.getAllTimeSeries();
     System.out.println("All time series: " + timeSeries);
 }
@@ -26,7 +29,7 @@ try (final CloseableDataRecorder db = factory.getInstance("test", config)) {
 ## Add data points
 Use the `insertValue` or `insertValues` method to add data points to a time series:
 ```java
-try (final CloseableDataRecorder db = factory.getInstance("test")) {
+try (final CloseableDataRecorder db = factory.getInstance(Paths.get("test"))) {
     final RecordedDataConfiguration cfg = new RecordedDataConfiguration();
     cfg.setStorageType(StorageType.ON_VALUE_UPDATE);
     final FendoTimeSeries timeSeries = slots.createRecordedDataStorage("timeSeries0", cfg);
@@ -45,7 +48,7 @@ try (final CloseableDataRecorder db = factory.getInstance("test")) {
 ## Read data
 The preferred way to read a potentially large set of data points is to use an iterator, or a stream:
 ```java
-try (final CloseableDataRecorder db = factory.getInstance("test")) {
+try (final CloseableDataRecorder db = factory.getInstance(Paths.get("test"))) {
     final FendoTimeSeries timeSeries = slots.getRecordedDataStorage("timeSeries0");
     final Iterator<SampledValue> iterator = timeSeries.iterator(); // optionally specify start and end time
     while (iterator.hasNext()) {
@@ -71,4 +74,21 @@ By means of the `getNextValue` and `getPReviousValue` methods the first and last
 and the `size`-methods allow to query the total number of data points, or the number within some interval:
 ```java
     final int size = timeSeries.size();
+```
+
+## Edit properties/tags
+Example:
+```java
+try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("test"))) {
+    final RecordedDataConfiguration cfg = new RecordedDataConfiguration();
+    cfg.setStorageType(StorageType.ON_VALUE_UPDATE);
+    final FendoTimeSeries ts = slots.createRecordedDataStorage(id, cfg);
+    ts.setProperty("applicationDomain", "heating");
+    ts.addProperty("applicationDomain", "electricity");
+    ts.addProperty("data", "measurement");
+    System.out.println(" All properties: " + ts.getProperties());
+    ts.removeProperty("applicationDomain", "heating");
+    ts.removeProperty("data"); // remove all values for the key
+    System.out.println(" All properties 2: " + ts.getProperties());
+}
 ```
