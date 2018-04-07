@@ -77,7 +77,8 @@ and the `size`-methods allow to query the total number of data points, or the nu
 ```
 
 ## Edit properties/tags
-Example:
+
+See [Properties, tags](https://github.com/smartrplace/fendodb/wiki/Properties,-Tags). Example:
 ```java
 try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("test"))) {
     final RecordedDataConfiguration cfg = new RecordedDataConfiguration();
