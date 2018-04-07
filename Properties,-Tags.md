@@ -26,7 +26,7 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0
     ts.addProperty("applicationDomain", "electricity");
     ts.addProperty("data", "measurement");
     System.out.println(" All properties: " + ts.getProperties());
-    ts.removeProperty("applicationDomain", "heating");
+    ts.removeProperty("applicationDomain", "electricity");
     ts.removeProperty("data"); // remove all values for the key
     System.out.println(" All properties 2: " + ts.getProperties());
 }
@@ -34,13 +34,13 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0
 
 ### REST example
 ```bash
-curl -k -i -X PUT "https://localhost:8443/rest/fendodb?db=fendodb0&target=properties&id=test0&properties=myTag=test&user=rest&pw=rest"
+curl -k -i -X PUT "https://localhost:8443/rest/fendodb?db=fendodb0&target=properties&id=test0&properties=applicationDomain=heating&user=rest&pw=rest"
 curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=tags&id=test0&user=rest&pw=rest"
 ```
 
 ### Gogo shell example
 ```
-addproperty fendodb0 test0 myTag2 testValue2
+addproperty fendodb0 test0 applicationDomain heating
 getpropertiesbyid fendodb0 test0
 getallproperties fendodb0
 ```
@@ -49,4 +49,27 @@ where the syntax is:
 addproperty <database id> <timeseries id> <property key> <property value>
 getpropertiesbyid <database id> <timeseries id>
 getallproperties <database id>
+```
+
+## Search for timeseries
+It is possible to search for timeseries based on properties.
+### Java example
+```java
+try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0"))) {
+    final TimeSeriesMatcher matcher = SearchFilterBuilder.getInstance()
+            .filterByProperty("applicationDomain", "heating", false)
+            .build();
+    final List<FendoTimeSeries> matches = slots.findTimeSeries(matcher);
+    System.out.println("All time series matching our filter: " + matches);
+}
+```
+
+### REST example
+```bash
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=find&properties=applicationDomain=heating&user=rest&pw=rest"
+```
+
+### Gogo shell example
+```
+findtimeseries fendodb0 -p applicationDomain=heating
 ```
