@@ -1,3 +1,10 @@
+## Content
+
+* [Setup](#setup)
+* [Formatting](#formatting)
+* [Getting started](#getting-started)
+* [Reference](#reference)
+
 ## Setup
 The REST endpoint for FendoDB is `https://localhost:8443/rest/fendodb`, if running on the local machine with default settings; otherwise adapt host and port. When running with OGEMA, the credentials of a machine user must be passed with the request, for instance by appending the *user* and *pw* parameters. The example rundirs come with a default user *rest* with password *rest*, which we will use throughout this page. Note that the user must be assigned the permission to access the FendoDB endpoint; this can be achieved by editing the respective entry in the file `config/ogema.roles` to
 ```
@@ -7,11 +14,13 @@ followed by a clean start.
 
 Note that the example rundirs come with self-signed TLS-certificats, hence we will need to disable certificate checks when accessing the REST endpoint via https. In the curl-examples below, the *-k* parameter is responsible for this.
 
-## Formats
+## Formatting
 The REST interface can provide *json*, *xml* or *csv* data. Simply adapt the *Accept* and/or *Content-Type* headers accordingly. Default is *csv*, if the respective header is missing. Supported headers:
 * json: `application/json`
 * xml: `application/xml`
 * csv: `text/csv` 
+
+Time conventions: timestamps may be passed either as long values (milliseconds since 1970-01-01T00:00:00Z), or  formatted according to the pattern yyyy-MM-dd('T'HH(:mm(:ss))), where the brackets denote optional parts. Hence, for instance '2018-04-05', '2018-04-05T12', '2018-04-05T12:23:00' and '1522886400000' are all admissible. For the time being, the time zone cannot be specified; all date-times are interpreted in UTC time.
 
 ## Getting started
 After starting the framework, verify that the REST endpoint is accessible by issuing a request to root:
@@ -34,7 +43,6 @@ and add a data point:
 ```
 curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-05T00:00:00","value":23.2,"quality":"GOOD"}' -X POST "https://localhost:8443/rest/fendodb?db=fendodb0&target=value&id=test0&user=rest&pw=rest"
 ```
-Here the timestamp can be specified either in milliseconds since epoch, or in the format yyyy-MM-dd('T'HH(:mm(:ss))), where the brackets denote optional parts. Hence, for instance '2018-04-05', '2018-04-05T12', '2018-04-05T12:23:00' and '1522886400000' are all admissible. For the time being, the time zone cannot be specified; all date-times are interpreted in UTC time.
 
 Read timeseries data:
 ```
@@ -49,7 +57,7 @@ curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-06T01:00:00"
 The content does not strictly adhere to the JSON specification here; rather it consists of a stream of json data.
 
 ## Reference
-Below is a list of supported REST operations. All requests must be sent to the root "/rest/fendodb", path information is not used.
+Below is a list of supported REST operations. All requests must be sent to the root "/rest/fendodb", path information is not used. Authentication information is omitted here.
 ### GET
 
 | Action | Required parameters | Optional parameters |
@@ -77,6 +85,34 @@ Below is a list of supported REST operations. All requests must be sent to the r
 |--------|---------------------|---------------------|
 | add a data point | * target=value<br> * db=\<database id\><br> * id=\<timeseries id\> | A serialized data point (see below) |
 | add multiple data points | * target=values<br> * db=\<database id\><br> * id=\<timeseries id\> | A stream of serialized data points (see below) |
+
+A single data point has the following format:
+#### JSON
+```json
+{
+    "time":1523094069000,
+    "value":23.4,
+    "quality":"GOOD"
+}
+```
+
+#### XML
+```xml
+<entry xsi:type="SampledDouble">
+    <time>1519030977043</time>
+    <value>12.0</value>
+    <quality>GOOD</quality>
+</entry>
+```
+
+#### CSV
+```
+1519030977043;12.0;GOOD
+```
+
+The last column (quality) is optional for CSV; if not present, quality GOOD is assumed. In general, quality can be GOOD or BAD, the exact meaning of the two values may depend on the context. Typically, quality BAD is used to mark gaps in a timeseries.
+
+A stream of data points simply consists of multiple data points. Note that a stream of JSON values or XML values is not valid JSON again, respectively XML. Nevertheless, the same Content-Type and Accept header is used for those. A stream of CSV values should be separated by the linebreak character '\n'.
 
 ### DELETE
 
