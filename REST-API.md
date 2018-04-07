@@ -49,8 +49,20 @@ curl -k -i -H "Content-Type: application/json" -d '{"time":"2018-04-06T01:00:00"
 The content does not strictly adhere to the JSON specification here; rather it consists of a stream of json data.
 
 ## Reference
-TODO
+Below is a list of supported REST operations. All requests must be sent to the root "/rest/fendodb", path information is not used.
 ### GET
+
+| Action | Required parameters | Optional parameters |
+|--------|---------------------|---------------------|
+| get all database instances | | |
+| get all timeseries in a db | * target=data<br> * db=\<database id\> | |
+| get all data points in a ts | * target=data<br> * db=\<database id\><br> * id=\<timeseries id\> | * start=\<timestamp\><br> * end=\<timestamp\><br> * interval=\<sampling interval in ms\> |
+| get next/previous value | * target=nextvalue/previousvalue<br> * db=\<database id\><br> * id=\<timeseries id\><br> * time=\<timestamp\> | |
+| get size | * target=size<br> * db=\<database id\><br> * id=\<timeseries id\><br> | * start=\<timestamp\><br> * end=\<timestamp\> |
+| get all tags (property keys) | * target=tags<br> * db=\<database id\> | * id=\<timeseries id\> (if not present, tags from all timeseries are returned) | 
+| search for timeseries | *target=find<br> * db=\<database id\> | * id=\<list of timeseries ids\><br>* properties=\<properties as key=value pairs\><br>* tags=\<list of tags\><br>*idexcluded=\<list of timeseries ids\> |
+| get statistics on timeseries | * target=stats<br> * db=\<database id\><br> * provider=\<list of statistics providers\><br>Example providers: *avg*, *cnt*, *max*, *min*, *maxT*, *minT* | * id=\<list of timeseries ids\><br> * properties=\<properties as key=value pairs\><br> * tags=\<list of tags\><br> * idexcluded=\<list of timeseries ids\> |  
+
 ### PUT
 ### POST
 ### DELETE
