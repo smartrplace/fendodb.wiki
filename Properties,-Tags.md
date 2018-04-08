@@ -42,11 +42,11 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0
     final RecordedDataConfiguration cfg = new RecordedDataConfiguration();
     cfg.setStorageType(StorageType.ON_VALUE_UPDATE);
     final FendoTimeSeries ts = slots.createRecordedDataStorage("test0", cfg);
-    ts.setProperty("applicationDomain", "heating");
-    ts.addProperty("applicationDomain", "electricity");
+    ts.setProperty("applicationDomain", "Heating");
+    ts.addProperty("applicationDomain", "Electricity");
     ts.addProperty("data", "measurement");
     System.out.println(" All properties: " + ts.getProperties());
-    ts.removeProperty("applicationDomain", "electricity");
+    ts.removeProperty("applicationDomain", "Electricity");
     ts.removeProperty("data"); // remove all values for the key
     System.out.println(" All properties 2: " + ts.getProperties());
 }
@@ -54,13 +54,13 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0
 
 ### REST example
 ```bash
-curl -k -i -X PUT "https://localhost:8443/rest/fendodb?db=fendodb0&target=properties&id=test0&properties=applicationDomain=heating&user=rest&pw=rest"
+curl -k -i -X PUT "https://localhost:8443/rest/fendodb?db=fendodb0&target=properties&id=test0&properties=applicationDomain=Heating&user=rest&pw=rest"
 curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=tags&id=test0&user=rest&pw=rest"
 ```
 
 ### Gogo shell example
 ```
-addproperty fendodb0 test0 applicationDomain heating
+addproperty fendodb0 test0 applicationDomain Heating
 getpropertiesbyid fendodb0 test0
 getallproperties fendodb0
 ```
@@ -77,7 +77,7 @@ It is possible to search for timeseries based on properties.
 ```java
 try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0"))) {
     final TimeSeriesMatcher matcher = SearchFilterBuilder.getInstance()
-            .filterByProperty("applicationDomain", "heating", false)
+            .filterByProperty("applicationDomain", "Heating", false)
             .build();
     final List<FendoTimeSeries> matches = slots.findTimeSeries(matcher);
     System.out.println("All time series matching our filter: " + matches);
@@ -86,12 +86,12 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("fendodb0
 
 ### REST example
 ```bash
-curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=find&properties=applicationDomain=heating&user=rest&pw=rest"
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=find&properties=applicationDomain=Heating&user=rest&pw=rest"
 ```
 
 ### Gogo shell example
 ```
-findtimeseries fendodb0 -p applicationDomain=heating
+findtimeseries fendodb0 -p applicationDomain=Heating
 ```
 
 ***
