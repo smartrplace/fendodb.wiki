@@ -26,3 +26,8 @@ Below is an overview of the fendodb-commands. Note that most of the commands tak
 * `fendodb:tagfendodbdata` - apply standard properties to timeseries in a specific database
 * `fendodb:taglogdata` - if fendoDB is used as OGEMA datalogger: apply standard properties to timeseries in the logging instance
 * `fendodb:updateconfig` - update a database configuration; note that this may be very time consuming (if, for instance, the folder base unit is changed, all data must be copied)
+
+***
+## Next
+* Proceed to [Configuration](https://github.com/smartrplace/fendodb/wiki/Configuration)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
