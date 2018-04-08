@@ -105,3 +105,8 @@ try (final CloseableDataRecorder slots = factory.getInstance(Paths.get("test")))
     System.out.println(" All properties 2: " + ts.getProperties());
 }
 ```
+
+***
+## Next
+* Proceed to [REST API](https://github.com/smartrplace/fendodb/wiki/REST-API)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
