@@ -47,4 +47,27 @@ List<?> results = statisticsService.evaluate(singleTimeSeries, Arrays.asList(
 ```
 This way it is possible, for instance, to specify individual gap intervals, as in the example.
 
+Note: in order to retrieve statistics for all timeseries with certain properties, use the [Search by properties](https://github.com/smartrplace/fendodb/wiki/Properties,-Tags#search-for-timeseries)-mechanism to retrieve the relevant timeseries first, and then apply the statistics to them.
+
+### REST API
+
+Some examples:
+
+Get statistics over all timeseries in the database:
+```bash
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&properties=applicationDomain=Heating&provider=avg&provider=cnt&user=rest&pw=rest"
+```
+Get statistics over all timeseries with property "applicationDomain=Heating":
+```bash
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&properties=applicationDomain=Heating&provider=avg&provider=cnt&user=rest&pw=rest"
+```
+Get statistics for a single timeseries:
+```bash
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&id=Building/electricityConnectionBox/connection/powerSensor/reading&provider=avg&provider=cnt&user=rest&pw=rest"
+```
+Get statistics for a two specific timeseries:
+```bash
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&id=Building/electricityConnectionBox/connection/subPhaseConnections/phase1/powerSensor/reading&id=Building/electricityConnectionBox/connection/subPhaseConnections/phase2/powerSensor/reading&provider=avg&provider=cnt&user=rest&pw=rest"
+```
+
 ## Custom statistics providers
