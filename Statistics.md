@@ -55,7 +55,7 @@ Some examples:
 
 Get statistics over all timeseries in the database:
 ```bash
-curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&properties=applicationDomain=Heating&provider=avg&provider=cnt&user=rest&pw=rest"
+curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&provider=avg&provider=cnt&user=rest&pw=rest"
 ```
 Get statistics over all timeseries with property "applicationDomain=Heating":
 ```bash
@@ -70,4 +70,10 @@ Get statistics for a two specific timeseries:
 curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=stats&id=Building/electricityConnectionBox/connection/subPhaseConnections/phase1/powerSensor/reading&id=Building/electricityConnectionBox/connection/subPhaseConnections/phase2/powerSensor/reading&provider=avg&provider=cnt&user=rest&pw=rest"
 ```
 
+### Gogo shell commands
+Not available yet.
+
 ## Custom statistics providers
+Implement the interface `org.smartrplace.logging.fendodb.stats.StatisticsProvider`, and register it as an OSGi service (for the StatisticsProvider interface), with a String-property *providerId*. 
+
+TODO example.
