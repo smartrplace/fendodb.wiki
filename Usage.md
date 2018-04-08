@@ -93,3 +93,8 @@ try {
 }
 ```
 For an example, see the [FendoDB Reader project](https://github.com/smartrplace/fendodb/tree/master/fendodb-reader).
+
+***
+## Next
+* Proceed to [Java API](https://github.com/smartrplace/fendodb/wiki/Java-API)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
