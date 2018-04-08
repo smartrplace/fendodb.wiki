@@ -15,7 +15,7 @@ org.smartrplace.logging:fendodb-ogema-tagging (OPTIONAL, automatically add tags/
 org.smartrplace.logging:fendodb-viz (OPTIONAL, fendoDB visualization; requires OGEMA widgets)
 org.smartrplace.logging:fendodb-ogema-admin (OPTIONAL, fragment; makes FendoDbPermission class available to OGEMA security shell commands)
 ```
-The `fendodb-recordeddata-wrapper` replaces OGEMA's `recordeddata-slotsdb`-bundle, hence the latter should not be started if the FendoDB wrapper is used.
+The `fendodb-recordeddata-wrapper` replaces OGEMA's `recordeddata-slotsdb`-bundle, hence the latter should not be started if the FendoDB wrapper is used. If in addition the `fendodb-ogema-tagging` bundle is started, it will apply standard properties to all time series that result from logging an OGEMA resource. See [Properties, tags](https://github.com/smartrplace/fendodb/wiki/Properties,-Tags).
 
 In order to access FendoDB in your application, add the following dependency to your project's pom.xml:
 
