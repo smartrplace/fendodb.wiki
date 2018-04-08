@@ -1,3 +1,9 @@
+## Content
+* [Configuration options](#configuration-options)
+* [Configuration updates](#configuration-updates)
+* [OGEMA datalogging settings](#ogema-datalogging-settings)
+
+## Configuration options
 When opening a new database instance via the `FendoDbFactory`, you can pass a configuration object, as in the following example:
 ```java
 final FendoDbConfiguration config = FendoDbConfigurationBuilder.getInstance()
@@ -26,6 +32,18 @@ Furthermore, two somewhat special options:
 * `setParseFoldersOnInit`: set this to true if you have an existing database instance which lacks the *slotsDbStorageIDs.ser* file. This file is used internally by FendoDB to store the ids of all timeseries. If it is missing, the ids can still be determined from the data files, although this may take a little for large databases.
 * `setUseCompatibilityMode`: compatibility mode only supports the time unit *DAYS*, and labels the data folders in the format 'yyyy-MM-dd', instead of using millisecond since epoch. Compatibility refers to OGEMA's *recordeddata-slotsdb* bundle, which uses this format. Note that existing database instances which have been created by SlotsDB, are automatically detected by FendoDB, hence it is not required to set this flag for them.
 
+## Configuration updates
+Note that most of the configuration options can only be set at the database creation time; passing a different flush interval when accessing an existing database has no effect, for instance. The Java API does allow for changing the settings of an existing database, however, using the `updateConfiguration`-method:
+```java
+final FendoDbConfiguration oldConfig = ...
+final FendoDbConfiguration newConfig = ...
+CloseableDataRecorder instance = factory.getInstance(Paths.get("fendodb"), oldConfig));
+final DataRecorderReference ref = instance.updateConfiguration(newConfig);
+instance = ref.getDataRecorder();
+```
+This may be a very time-consuming operation, in particular when changing the time unit.
+
+## OGEMA datalogging settings
 If FendoDB is used as data logger for OGEMA (replacing the *recordeddata-slotsdb* bundle), special default values may apply. For compatibility with the SlotsDB bundle, the following properties overwrite the default values for the special data logger instance:
 * `org.ogema.recordeddata.slotsdb.max_open_folders`: overwrites the max open folders property
 * `org.ogema.recordeddata.slotsdb.flushperiod_ms`: overwrites the flush period
