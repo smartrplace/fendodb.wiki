@@ -50,3 +50,8 @@ If FendoDB is used as data logger for OGEMA (replacing the *recordeddata-slotsdb
 * `org.ogema.recordeddata.slotsdb.limit_days`: overwrites the days limit
 * `org.ogema.recordeddata.slotsdb.limit_size`: overwrites the size limit
 * `org.ogema.recordeddata.slotsdb.scanning_interval`: overwrites the data expiration check interval
+
+***
+## Next
+* Proceed to [Properties, tags](https://github.com/smartrplace/fendodb/wiki/Properties,-Tags)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
