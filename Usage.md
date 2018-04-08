@@ -4,7 +4,7 @@
 * [Use in a standalone Java application](#use-in-a-standalone-java-application)
 
 ## Use with OGEMA
-Add the following bundles to your runtime (version 0.0.2 or higher):
+The simplest way to get started is to [download the available run configuration](https://github.com/smartrplace/osgi-run-configs/raw/master/rundir-ogema-felix/rundir-ogema-felix.zip) and to [follow the run instructions](https://github.com/smartrplace/osgi-run-configs#run). Alternatively, add the following bundles to your runtime (version 0.0.2 or higher):
 ```
 org.smartrplace.logging:fendodb-core (fendoDB core)
 org.smartrplace.logging:fendodb-recordeddata-wrapper (OPTIONAL, use fendoDB as OGEMA datalogger)
