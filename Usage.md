@@ -1,0 +1,81 @@
+## Content
+* [Use with OGEMA](#use-with-ogema)
+* [Use with OSGi](#use-with-osgi-but-not-with-ogema)
+* [Use in a standalone Java application](#use-in-a-standalone-java-application)
+
+## Use with OGEMA
+Add the following bundles to your runtime (version 0.0.2 or higher):
+```
+org.smartrplace.logging:fendodb-core (fendoDB core)
+org.smartrplace.logging:fendodb-recordeddata-wrapper (OPTIONAL, use fendoDB as OGEMA datalogger)
+org.smartrplace.logging:fendodb-tools (OPTIONAL, tools, for creating a database dumb, etc)
+org.apache.commons:commons-csv:1.5 (OPTIONAL, dependency of fendodb-tools)
+org.smartrplace.logging:fendodb-rest (OPTIONAL, fendoDB REST interface)
+org.smartrplace.logging:fendodb-ogema-tagging (OPTIONAL, automatically add tags/semantic info to time series)
+org.smartrplace.logging:fendodb-viz (OPTIONAL, fendoDB visualization; requires OGEMA widgets)
+org.smartrplace.logging:fendodb-ogema-admin (OPTIONAL, fragment; makes FendoDbPermission class available to OGEMA security shell commands)
+```
+The `fendodb-recordeddata-wrapper` replaces OGEMA's `recordeddata-slotsdb`-bundle, hence the latter should not be started if the FendoDB wrapper is used.
+
+In order to access FendoDB in your application, add the following dependency to your project's pom.xml:
+
+```xml
+<dependency>
+	<groupId>org.smartrplace.logging</groupId>
+	<artifactId>fendodb-api</artifactId>
+	<version>0.0.2</version>
+</dependency>
+<!-- OPTIONAL -->
+<dependency>
+	<groupId>org.smartrplace.logging</groupId>
+	<artifactId>fendodb-tools</artifactId>
+        <version>0.0.2</version>
+</dependency>
+```
+and retrieve the FendoDbFactory via a `@Reference` annotation:
+```java
+@Reference
+private FendoDbFactory factory;
+```
+See [Java API](https://github.com/smartrplace/fendodb/wiki/Java-API) for how to proceed. 
+
+## Use with OSGi (but not with OGEMA)
+The Maven dependency is the same as above, but at runtime you will need a few OGEMA API and tool bundles (version 2.1.3 or higher), as well as common dependencies:
+```
+org.ogema.core:api
+org.ogema.ref-impl:internal-api
+org.ogema.tools:resource-utils
+org.ogema.tools:memory-timeseries
+com.google.guava:guava:23
+commons-io:commons-io:2.6
+org.apache.felix:org.apache.felix.http.jetty:3.4.8
+```
+The two OGEMA tools-bundles are only required if you install the fendodb-tools bundle. The Jetty bundle could be replaced by another implementation of the OSGi Http service.
+Not strictly required, but extremely useful: the Gogo shell (see [Shell commands](https://github.com/smartrplace/fendodb/wiki/Shell-commands)):
+```
+org.apache.felix:org.apache.felix.gogo.runtime:1.0.10
+org.apache.felix:org.apache.felix.gogo.command:1.0.2
+org.jline:jline:3.6.2
+org.apache.felix:org.apache.felix.gogo.jline:1.0.10
+```
+
+## Use in a standalone Java application
+In this case, replace the Maven dependency for fendodb-api by 
+```xml
+<dependency>
+	<groupId>org.smartrplace.logging</groupId>
+	<artifactId>fendodb-core</artifactId>
+	<version>0.0.2</version>
+</dependency>
+```
+and instantiate the FendoDbFactory implementation class:
+```java
+final FendoDbFactory factory = new org.smartrplace.logging.fendodb.impl.SlotsDbFactoryImpl();
+((org.smartrplace.logging.fendodb.impl.SlotsDbFactoryImpl) factory).activate(null);
+try {
+    // do something...
+} finally {
+    ((org.smartrplace.logging.fendodb.impl.SlotsDbFactoryImpl) factory).deactivate();
+}
+```
+For an example, see the [FendoDB Reader project](https://github.com/smartrplace/fendodb/tree/master/fendodb-reader).
