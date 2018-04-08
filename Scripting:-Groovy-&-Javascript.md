@@ -27,3 +27,7 @@ example()
 
 ## Javascript example
 TODO
+
+***
+## Next
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
