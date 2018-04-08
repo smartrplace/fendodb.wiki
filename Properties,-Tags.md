@@ -80,5 +80,5 @@ findtimeseries fendodb0 -p applicationDomain=heating
 
 ***
 ## Next
-* Proceed to [Scripting: Groovy & Javascript](https://github.com/smartrplace/fendodb/wiki/Scripting:-Groovy-&-Javascript)
+* Proceed to [Data exports](https://github.com/smartrplace/fendodb/wiki/Data-exports)
 * Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
