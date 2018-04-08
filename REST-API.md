@@ -122,3 +122,8 @@ A stream of data points simply consists of multiple data points. Note that a str
 | delete a timeseries | * target=timeseries<br> * db=\<database id\><br> * id=\<timeseries id\> | |
 | delete a property (key=value pair) | * target=properties<br> * db=\<database id\><br> * id=\<timeseries id\><br> * properties=\<list of key=value pairs\> | |
 | delete a tag (all properties with a given key) | * target=tag<br> * db=\<database id\><br> * id=\<timeseries id\><br> * tags=\<list of property keys\> | |
+
+***
+## Next
+* Proceed to [Shell commands](https://github.com/smartrplace/fendodb/wiki/Shell-commands)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
