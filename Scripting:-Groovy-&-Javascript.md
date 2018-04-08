@@ -26,13 +26,59 @@ example()
 ```
 
 ## Javascript example
-Working with the Javascript library *Nashorn* is less straight-forward than for Groovy, since it seems to make assumptions about class loaders which do not hold in the OSGi context. Working with reflections is possible, though, as the example below shows.
+Working with the Javascript library *Nashorn* is less straight-forward in an OSGi context where we do not control the ScriptEngine initialization than for Groovy, since its classloading strategy cannot be modified any more after initialization of the script engine. There are two possible workarounds; one relies heavily on implementation details of the Nashorn engine and modifies its internally used class loader through reflective access, the other uses a reflective programming approach.
+
 To initialize the Javascript engine, call
 ```
 ogs:init javascript
 ```
 in the Gogo shell once. To get back to Groovy later, execute `ogs:init groovy`. Execute a script via `ogs:run test.js`
 
+### Workaround 1: use reflections to set Nashorn classloader
+```javascript
+var bundles = ctx.getBundles();
+var fendoCore = null;
+for each (var bundle in bundles) {
+	if (bundle.getSymbolicName() === "org.smartrplace.logging.fendodb-core") {
+		fendoCore = bundle;
+		break;
+	}
+}
+if (!fendoCore) {
+	print("Fendo core bundle not found");
+	exit;
+}
+// we need to set the class loader of the Nashorn engine to be able to access the FendoDB classes
+// hacky... relies on implementation details of the Nashorn engine!
+var context = Java.type("jdk.nashorn.internal.runtime.Context").getContext();
+var field = context.getClass().getDeclaredField("appLoader");
+field.setAccessible(true);
+var BundleWiringClass = ctx.getBundle(0).loadClass("org.osgi.framework.wiring.BundleWiring");
+var initialClassloader = field.get(context);
+field.set(context, fendoCore.adapt(BundleWiringClass).getClassLoader());
+//
+try {
+	// instead of loading the class explicitly, we use the JavaImporter for collective imports
+//	var FendoDbFactory = Java.type("org.smartrplace.logging.fendodb.FendoDbFactory");
+	var imports = new JavaImporter(org.smartrplace.logging.fendodb, org.ogema.core.recordeddata, org.ogema.core.channelmanager.measurements, java.nio.file);
+	with (imports) {
+		var factory = ctx.getService(ctx.getServiceReference(FendoDbFactory.class));
+		var db = factory.getInstance(Paths.get("fendodb0"));
+		var cfg = new RecordedDataConfiguration();
+		cfg.setStorageType(RecordedDataConfiguration.StorageType.ON_VALUE_UPDATE);
+		var timeseries0 = db.createRecordedDataStorage("test0", cfg);
+		timeseries0.insertValue(new SampledValue(new FloatValue(321.2), 152309854300, Quality.GOOD));
+		print(timeseries0.getValues(Java.type("java.lang.Long").MIN_VALUE));
+		db.close();
+	}
+} catch (e) {
+	field.set(context, initialClassloader);
+	print(e);
+	throw e;
+}
+field.set(context, initialClassloader);
+```
+### Workaround 2: access FendoDB classes reflectively
 ```javascript
 var bundles = ctx.getBundles();
 var fendoCore = null;
