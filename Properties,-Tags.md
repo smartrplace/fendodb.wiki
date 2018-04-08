@@ -96,5 +96,5 @@ findtimeseries fendodb0 -p applicationDomain=Heating
 
 ***
 ## Next
-* Proceed to [Data exports](https://github.com/smartrplace/fendodb/wiki/Data-exports)
+* Proceed to [Statistics](https://github.com/smartrplace/fendodb/wiki/Statistics)
 * Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
