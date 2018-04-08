@@ -26,7 +26,59 @@ example()
 ```
 
 ## Javascript example
-TODO
+Working with the Javascript library *Nashorn* is less straight-forward than for Groovy, since it seems to make assumptions about class loaders which do not hold in the OSGi context. Working with reflections is possible, though, as the example below shows.
+To initialize the Javascript engine, call
+```
+ogs:init javascript
+```
+in the Gogo shell once. To get back to Groovy later, execute `ogs:init groovy`. Execute a script via `ogs:run test.js`
+
+```javascript
+var bundles = ctx.getBundles();
+var fendoCore = null;
+for each (var bundle in bundles) {
+	if (bundle.getSymbolicName() === "org.smartrplace.logging.fendodb-core") {
+		fendoCore = bundle;
+		break;
+	}
+}
+if (!fendoCore) {
+	print("Fendo core bundle not found");
+	exit;
+}
+var fendoFactoryClass = fendoCore.loadClass("org.smartrplace.logging.fendodb.FendoDbFactory");
+var sref = ctx.getServiceReference(fendoFactoryClass);
+var factory = ctx.getService(sref);
+var Paths = Java.type("java.nio.file.Paths");
+var db = factory.getInstance(Paths.get("fendodb0"));
+var RecordedDataConfiguration = fendoCore.loadClass("org.ogema.core.recordeddata.RecordedDataConfiguration");
+var cfg = RecordedDataConfiguration.getConstructor().newInstance();
+var StorageType = fendoCore.loadClass("org.ogema.core.recordeddata.RecordedDataConfiguration$StorageType");
+var onValueUpdate = null;
+for each (enumField in StorageType.getDeclaredFields()) {
+	if (enumField.getName() === "ON_VALUE_UPDATE") {
+		onValueUpdate = enumField.get(StorageType);
+		break;
+	}
+}
+cfg.setStorageType(onValueUpdate);
+var timeseries0 = db.createRecordedDataStorage("teest0", cfg);
+var SampledValueClass = fendoCore.loadClass("org.ogema.core.channelmanager.measurements.SampledValue");
+var FloatValueClass = fendoCore.loadClass("org.ogema.core.channelmanager.measurements.FloatValue");
+var QualityClass = fendoCore.loadClass("org.ogema.core.channelmanager.measurements.Quality");
+var good = null;
+for each (enumField in QualityClass.getDeclaredFields()) {
+	if (enumField.getName() === "GOOD") {
+		good = enumField.get(QualityClass);
+		break;
+	}
+}
+var floatVal = FloatValueClass.getConstructor(Java.type("java.lang.Float").TYPE).newInstance(23.1.floatValue());
+var sampledValue = SampledValueClass.getConstructor(fendoCore.loadClass("org.ogema.core.channelmanager.measurements.Value"), Java.type("java.lang.Long").TYPE, QualityClass)
+	.newInstance(floatVal, 152309854300.0.longValue(), good);
+timeseries0.insertValue(sampledValue);
+print(timeseries0.getValues(Java.type("java.lang.Long").MIN_VALUE));
+```
 
 ***
 ## Next
