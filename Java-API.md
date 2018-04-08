@@ -1,8 +1,20 @@
 ## Content
+* [Setup](#setup)
 * [Create a database](#create-a-database)
 * [Add data points](#add-data-points)
 * [Read data](#read-data)
 * [Edit properties/tags](#edit-propertiestags)
+
+## Setup
+Add a dependency to the FendoDB API to your project. For Maven users:
+```xml
+<dependency>
+	<groupId>org.smartrplace.logging</groupId>
+	<artifactId>fendodb-api</artifactId>
+	<version>0.0.2</version>
+</dependency>
+```
+If you are not using OSGi but want to use FendoDB in a standalone Java application, see the [Usage guide](https://github.com/smartrplace/fendodb/wiki/Usage#use-in-a-standalone-java-application) instead.
 
 ## Create a database
 The starting point for an application using the database is the `FendoDbFactory` interface. In an OSGi-environment retrieve an instance as a service, e.g. using the @Reference declarative service annotation:
