@@ -6,11 +6,11 @@
 * [Reference](#reference)
 
 ## Setup
-The REST endpoint for FendoDB is `https://localhost:8443/rest/fendodb`, if running on the local machine with default settings; otherwise adapt host and port. When running with OGEMA, the credentials of a machine user must be passed with the request, for instance by appending the *user* and *pw* parameters. The example rundirs come with a default user *rest* with password *rest*, which we will use throughout this page. Note that the user must be assigned the permission to access the FendoDB endpoint; this can be achieved by editing the respective entry in the file `config/ogema.roles` to
+The REST endpoint for FendoDB is `https://localhost:8443/rest/fendodb`, if running on the local machine with default settings; otherwise adapt host and port. When running with OGEMA, the credentials of a machine user must be passed with the request, for instance by appending the *user* and *pw* parameters. The example rundirs come with a default user *rest* with password *rest*, which we will use throughout this page. Note that the user must be assigned the permission to access the FendoDB endpoint; for statically configured users this can be achieved by editing the respective entry in the file `config/ogema.roles`:
 ```
-allow { [machine "rest"] (org.ogema.accesscontrol.ResourcePermission "path=*" "read,write") (org.smartrplace.logging.fendodb.permissions.FendoDbPermission "*" "*") } "rest"
+allow { [machine "testuser"] (org.smartrplace.logging.fendodb.permissions.FendoDbPermission "*" "*") } "testuser"
 ```
-followed by a clean start.
+followed by a clean start. The default *rest* user already has the required permission.
 
 Note that the example rundirs come with self-signed TLS-certificats, hence we will need to disable certificate checks when accessing the REST endpoint via https. In the curl-examples below, the *-k* parameter is responsible for this.
 
