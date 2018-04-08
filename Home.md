@@ -7,4 +7,5 @@ Welcome to the fendoDB wiki!
 * [Shell commands](https://github.com/smartrplace/fendodb/wiki/Shell-commands)
 * [Configuration](https://github.com/smartrplace/fendodb/wiki/Configuration)
 * [Properties, tags](https://github.com/smartrplace/fendodb/wiki/Properties,-Tags)
+* [Data exports](https://github.com/smartrplace/fendodb/wiki/Data-exports)
 * [Scripting: Groovy & Javascript](https://github.com/smartrplace/fendodb/wiki/Scripting:-Groovy-&-Javascript)
