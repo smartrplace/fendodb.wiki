@@ -42,15 +42,29 @@ See [Java API](https://github.com/smartrplace/fendodb/wiki/Java-API) for how to 
 ## Use with OSGi (but not with OGEMA)
 The Maven dependency is the same as above, but at runtime you will need a few OGEMA API and tool bundles (version 2.1.3 or higher), as well as common dependencies:
 ```
+org.osgi:org.osgi.service.useradmin:1.1.0
 org.ogema.core:api
+org.ogema.core:models
 org.ogema.ref-impl:internal-api
 org.ogema.tools:resource-utils
 org.ogema.tools:memory-timeseries
+org.slf4j:slf4j-api:1.7.25
+org.slf4j:slf4j-simple:1.7.25
 com.google.guava:guava:23
 commons-io:commons-io:2.6
+org.json:json:20170518
+org.apache.felix:org.apache.felix.http.servlet-api:1.1.2
 org.apache.felix:org.apache.felix.http.jetty:3.4.8
+org.apache.felix:org.apache.felix.framework.security:2.6.0 (if running the Apache Felix system bundle)
 ```
-The two OGEMA tools-bundles are only required if you install the fendodb-tools bundle. The Jetty bundle could be replaced by another implementation of the OSGi Http service.
+The two OGEMA tools-bundles are only required if you install the fendodb-tools bundle. slf4j-simple can be replaced by any other implementation of the Slf4j logging API. The Jetty bundle could be replaced by another implementation of the OSGi Http service.
+Furthermore, the OSGi EventAdmin and ConfigurationAdmin services and the Service Component Runtime must be present, e.g.:
+```
+org.apache.felix:org.apache.felix.scr:2.0.14
+org.apache.felix:org.apache.felix.eventadmin:1.4.10
+org.apache.felix:org.apache.felix.configadmin:1.8.16
+```
+
 Not strictly required, but extremely useful: the Gogo shell (see [Shell commands](https://github.com/smartrplace/fendodb/wiki/Shell-commands)):
 ```
 org.apache.felix:org.apache.felix.gogo.runtime:1.0.10
