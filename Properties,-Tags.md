@@ -77,3 +77,8 @@ curl -k -i -X GET "https://localhost:8443/rest/fendodb?db=fendodb0&target=find&p
 ```
 findtimeseries fendodb0 -p applicationDomain=heating
 ```
+
+***
+## Next
+* Proceed to [Scripting: Groovy & Javascript](https://github.com/smartrplace/fendodb/wiki/Scripting:-Groovy-&-Javascript)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
