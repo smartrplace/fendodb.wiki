@@ -77,3 +77,8 @@ Not available yet.
 Implement the interface `org.smartrplace.logging.fendodb.stats.StatisticsProvider`, and register it as an OSGi service (for the StatisticsProvider interface), with a String-property *providerId*. 
 
 TODO example.
+
+***
+## Next
+* Proceed to [Data exports](https://github.com/smartrplace/fendodb/wiki/Data-exports)
+* Back to [Home](https://github.com/smartrplace/fendodb/wiki/Home)
