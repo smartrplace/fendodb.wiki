@@ -9,15 +9,15 @@ The simplies case of correcting an existing time series is to delete the entire 
     * In the Linux console/Git Bash go to the main directory of the SlotsdDB/FendoDB instance, e.g. /data/slotsDB for the standard slotsDB of the OGEMA Rundir
     * Check the data to be deleted with<br> 
       ```
-      find data/slotsdb/ -wholename "<Timeseries-path>/*slots"
+      find . -wholename "<Timeseries-path-filter-with-wildcards>/*slots"
       ```
       e.g.
       ```
-		find data/slotsdb/ -wholename "*ConnectionBox_D*energySensor%2Freading/*slots" *
+		find . -wholename "*ConnectionBox_D*energySensor%2Freading/*slots"
       ```
     * Perform actual delete appending the '-delete' option:
       ```
-      find data/slotsdb/ -wholename "<Timeseries-path>/*slots" -delete
+      find . -wholename "<Timeseries-path-filter-with-wildcards>/*slots" -delete
       ```
     * Note: You can decide not to delete all files, you just have to make sure that you delete all files relevant for the interval provided by the CSV file you import and for any later time span. The time before the imported CSV file does not need to be deleted. This can also be used to import several consecutive CSV files into the same time series, you just have to make sure you import them in the right order.
 * Restart the OGEMA framework to make sure that the data deleted is not cached in the FendoDB implementation
