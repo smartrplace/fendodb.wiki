@@ -19,6 +19,11 @@ The simplies case of correcting an existing time series is to delete the entire 
       ```
       find . -wholename "<Timeseries-path-filter-with-wildcards>/*slots" -delete
       ```
+    * Check for files only for a certain time span:  
+      ```
+		find . -wholename "./1638*/*HM_ES_TX_WM_SEQ1374961*energyReading*slots"
+      ```
+      You may also use -path instead of -wholename.
     * Note 1: You can decide not to delete all files, you just have to make sure that you delete all files relevant for the interval provided by the CSV file you import and for any later time span. The time before the imported CSV file does not need to be deleted. This can also be used to import several consecutive CSV files into the same time series, you just have to make sure you import them in the right order.
     * Note 2: The method _DataRecorder#deleteRecordedDataStorage_ only deletes the time series from the index, but the actual files remain on the disk. So using this method is not sufficient for the process required here.
 * Restart the OGEMA framework to make sure that the data deleted is not cached in the FendoDB implementation
