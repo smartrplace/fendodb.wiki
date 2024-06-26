@@ -8,7 +8,7 @@ Note: The procedure below does not work for Zipped SlotsDB. The following delete
 ```
 for zipfile in *zip; do zip -d "$zipfile" "Timeseries-path-filter-with-wildcards"; done
 ```
-* You can first test the pathj with unzip -l:
+* You can first test the path with unzip -l:
 ```
 unzip -l "$zipfile" "*sensorpfad*"
 ```
