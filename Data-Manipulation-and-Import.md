@@ -12,7 +12,7 @@ for zipfile in *zip; do zip -d "$zipfile" "Timeseries-path-filter-with-wildcards
 ```
 unzip -l "$zipfile" "*sensorpfad*"
 ```
-* Delete data from unzipped files like in deprecated:
+* Delete data from unzipped files like in deprecated Section below:
 ```
 find . -wholename "<Timeseries-path-filter-with-wildcards>/*slots" -delete
 ```
